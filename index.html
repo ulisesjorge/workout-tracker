@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Lower Body Workout</title>
+    <title>Workout Tracker</title>
     <style>
         * {
             margin: 0;
@@ -46,6 +46,19 @@
         .header p {
             font-size: 14px;
             opacity: 0.9;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
         }
 
         .timer-box {
@@ -101,6 +114,58 @@
             padding: 15px;
         }
 
+        /* Menu Screen */
+        .menu {
+            padding: 30px 20px;
+        }
+
+        .menu h2 {
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .menu p {
+            color: #6b7280;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .workout-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .workout-card:active {
+            transform: scale(0.98);
+        }
+
+        .workout-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .workout-card p {
+            opacity: 0.9;
+            font-size: 14px;
+            color: white;
+        }
+
+        .workout-card .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* Workout Screens */
         .phase {
             margin-bottom: 25px;
         }
@@ -245,295 +310,624 @@
             background: #9ca3af;
             cursor: not-allowed;
         }
+
+        .hidden {
+            display: none;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>🏋️ Lower Body Workout</h1>
-            <p>Monday - Week 1, Day 1</p>
-        </div>
-
-        <div class="timer-box">
-            <div>Rest Timer</div>
-            <div class="timer-display" id="timer">00:00</div>
-            <div class="timer-btns">
-                <button class="timer-btn start" onclick="startTimer(90)">90s</button>
-                <button class="timer-btn start" onclick="startTimer(60)">60s</button>
-                <button class="timer-btn start" onclick="startTimer(45)">45s</button>
-                <button class="timer-btn reset" onclick="stopTimer()">Stop</button>
+        <!-- MENU SCREEN -->
+        <div id="menu-screen">
+            <div class="header">
+                <h1>🏋️ Workout Tracker</h1>
+                <p>3-Day Strength Program</p>
             </div>
-        </div>
-
-        <div class="progress">
-            <div class="progress-bar" id="progress"></div>
-        </div>
-
-        <div class="content">
-            <!-- WARM-UP -->
-            <div class="phase">
-                <div class="phase-title">🔥 Warm-Up (5 min)</div>
+            <div class="menu">
+                <h2>Select Today's Workout</h2>
+                <p>Choose your workout for today. Track your progress and build strength!</p>
                 
-                <div class="exercise" id="e0">
-                    <div class="ex-header">
-                        <div class="ex-name">Treadmill + Stretches</div>
-                        <button class="check-btn" onclick="check(0)">Done</button>
-                    </div>
-                    <div class="ex-info">
-                        • 3-4 min easy walk<br>
-                        • Leg swings: 10 each leg<br>
-                        • Bodyweight squats: 15 reps
-                    </div>
+                <div class="workout-card" onclick="showWorkout('monday')">
+                    <h3>💪 Monday - Lower Body</h3>
+                    <p>Legs, glutes, and core strength</p>
+                    <div class="badge">6 exercises • ~50 min</div>
+                </div>
+
+                <div class="workout-card" onclick="showWorkout('wednesday')">
+                    <h3>🏋️ Wednesday - Upper Body</h3>
+                    <p>Chest, back, shoulders, and arms</p>
+                    <div class="badge">7 exercises • ~50 min</div>
+                </div>
+
+                <div class="workout-card" onclick="showWorkout('saturday')">
+                    <h3>🔥 Saturday - Full Body</h3>
+                    <p>Total body circuit training</p>
+                    <div class="badge">Circuit style • ~50 min</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MONDAY WORKOUT -->
+        <div id="monday-screen" class="hidden">
+            <div class="header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h1>💪 Lower Body</h1>
+                <p>Monday Workout</p>
+            </div>
+
+            <div class="timer-box">
+                <div>Rest Timer</div>
+                <div class="timer-display" id="timer-mon">00:00</div>
+                <div class="timer-btns">
+                    <button class="timer-btn start" onclick="startTimer(90, 'mon')">90s</button>
+                    <button class="timer-btn start" onclick="startTimer(60, 'mon')">60s</button>
+                    <button class="timer-btn start" onclick="startTimer(45, 'mon')">45s</button>
+                    <button class="timer-btn reset" onclick="stopTimer('mon')">Stop</button>
                 </div>
             </div>
 
-            <!-- MAIN WORKOUT -->
-            <div class="phase">
-                <div class="phase-title">💪 Main Workout (40 min)</div>
+            <div class="progress">
+                <div class="progress-bar" id="progress-mon"></div>
+            </div>
 
-                <div class="exercise" id="e1">
-                    <div class="ex-header">
-                        <div class="ex-name">1. Goblet Squats</div>
-                        <button class="check-btn" onclick="check(1)">Done</button>
-                    </div>
-                    <div class="ex-info">
-                        <div class="ex-row"><strong>4 sets × 10-12 reps | 90s rest</strong></div>
-                        <div class="ex-row">⚖️ Start: 30 lbs dumbbell</div>
-                        <div class="tip">
-                            💡 Hold dumbbell at chest. Lower until thighs parallel. Drive through heels. Chest up!
-                        </div>
-                        <div class="notes">
-                            <textarea rows="2" placeholder="Weight used, notes..." id="n1"></textarea>
-                        </div>
-                    </div>
-                </div>
+            <div class="content" id="monday-content">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+        </div>
 
-                <div class="exercise" id="e2">
-                    <div class="ex-header">
-                        <div class="ex-name">2. Leg Press</div>
-                        <button class="check-btn" onclick="check(2)">Done</button>
-                    </div>
-                    <div class="ex-info">
-                        <div class="ex-row"><strong>4 sets × 12-15 reps | 90s rest</strong></div>
-                        <div class="ex-row">⚖️ Start: Moderate weight</div>
-                        <div class="tip">
-                            💡 Back flat. Lower to 90°. Push through heels. Don't lock knees!
-                        </div>
-                        <div class="notes">
-                            <textarea rows="2" placeholder="Weight used, notes..." id="n2"></textarea>
-                        </div>
-                    </div>
-                </div>
+        <!-- WEDNESDAY WORKOUT -->
+        <div id="wednesday-screen" class="hidden">
+            <div class="header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h1>🏋️ Upper Body</h1>
+                <p>Wednesday Workout</p>
+            </div>
 
-                <div class="exercise" id="e3">
-                    <div class="ex-header">
-                        <div class="ex-name">3. Romanian Deadlifts</div>
-                        <button class="check-btn" onclick="check(3)">Done</button>
-                    </div>
-                    <div class="ex-info">
-                        <div class="ex-row"><strong>3 sets × 10 reps | 60s rest</strong></div>
-                        <div class="ex-row">⚖️ Start: 25-35 lbs each hand</div>
-                        <div class="tip">
-                            💡 Hinge at hips. Feel hamstring stretch. Back straight. Stop at mid-shin!
-                        </div>
-                        <div class="notes">
-                            <textarea rows="2" placeholder="Weight used, notes..." id="n3"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="exercise" id="e4">
-                    <div class="ex-header">
-                        <div class="ex-name">4. Walking Lunges</div>
-                        <button class="check-btn" onclick="check(4)">Done</button>
-                    </div>
-                    <div class="ex-info">
-                        <div class="ex-row"><strong>3 sets × 20 total (10 each leg) | 60s rest</strong></div>
-                        <div class="ex-row">⚖️ Start: Bodyweight or 15 lbs each</div>
-                        <div class="tip">
-                            💡 Large step. Both knees 90°. Front knee shouldn't pass toes. Stay upright!
-                        </div>
-                        <div class="notes">
-                            <textarea rows="2" placeholder="Weight used, notes..." id="n4"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="exercise" id="e5">
-                    <div class="ex-header">
-                        <div class="ex-name">5. Cable Crunches</div>
-                        <button class="check-btn" onclick="check(5)">Done</button>
-                    </div>
-                    <div class="ex-info">
-                        <div class="ex-row"><strong>3 sets × 15 reps | 45s rest</strong></div>
-                        <div class="ex-row">⚖️ Start: Light weight</div>
-                        <div class="tip">
-                            💡 Kneel facing away. Rope behind head. Crunch with abs. Hips stay still!
-                        </div>
-                        <div class="notes">
-                            <textarea rows="2" placeholder="Weight used, notes..." id="n5"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="exercise" id="e6">
-                    <div class="ex-header">
-                        <div class="ex-name">6. Plank Hold</div>
-                        <button class="check-btn" onclick="check(6)">Done</button>
-                    </div>
-                    <div class="ex-info">
-                        <div class="ex-row"><strong>3 sets × 45-60 sec | 45s rest</strong></div>
-                        <div class="tip">
-                            💡 Forearms down. Straight line. Core tight. Don't let hips sag!
-                        </div>
-                        <div class="notes">
-                            <textarea rows="2" placeholder="How long..." id="n6"></textarea>
-                        </div>
-                    </div>
+            <div class="timer-box">
+                <div>Rest Timer</div>
+                <div class="timer-display" id="timer-wed">00:00</div>
+                <div class="timer-btns">
+                    <button class="timer-btn start" onclick="startTimer(90, 'wed')">90s</button>
+                    <button class="timer-btn start" onclick="startTimer(60, 'wed')">60s</button>
+                    <button class="timer-btn start" onclick="startTimer(45, 'wed')">45s</button>
+                    <button class="timer-btn reset" onclick="stopTimer('wed')">Stop</button>
                 </div>
             </div>
 
-            <!-- COOL-DOWN -->
-            <div class="phase">
-                <div class="phase-title">🧘 Cool-Down (5 min)</div>
-                
-                <div class="exercise" id="e7">
-                    <div class="ex-header">
-                        <div class="ex-name">Stretching</div>
-                        <button class="check-btn" onclick="check(7)">Done</button>
-                    </div>
-                    <div class="ex-info">
-                        Hold each 30 seconds:<br>
-                        • Quad stretch (each leg)<br>
-                        • Hamstring stretch (each leg)<br>
-                        • Hip flexor stretch (each side)<br>
-                        • Glute stretch<br>
-                        • Calf stretch (each leg)
-                    </div>
+            <div class="progress">
+                <div class="progress-bar" id="progress-wed"></div>
+            </div>
+
+            <div class="content" id="wednesday-content">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+        </div>
+
+        <!-- SATURDAY WORKOUT -->
+        <div id="saturday-screen" class="hidden">
+            <div class="header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h1>🔥 Full Body</h1>
+                <p>Saturday Workout</p>
+            </div>
+
+            <div class="timer-box">
+                <div>Rest Timer</div>
+                <div class="timer-display" id="timer-sat">00:00</div>
+                <div class="timer-btns">
+                    <button class="timer-btn start" onclick="startTimer(90, 'sat')">90s</button>
+                    <button class="timer-btn start" onclick="startTimer(60, 'sat')">60s</button>
+                    <button class="timer-btn start" onclick="startTimer(45, 'sat')">45s</button>
+                    <button class="timer-btn reset" onclick="stopTimer('sat')">Stop</button>
                 </div>
             </div>
 
-            <!-- SUMMARY -->
-            <div class="summary">
-                <h3>🎯 Workout Progress</h3>
-                <div class="stats">
-                    <div class="stat">
-                        <div class="stat-val" id="count">0/8</div>
-                        <div class="stat-label">Exercises</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-val">~50</div>
-                        <div class="stat-label">Minutes</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-val">~350</div>
-                        <div class="stat-label">Calories</div>
-                    </div>
-                </div>
-                <button class="finish-btn" id="finish" onclick="finish()" disabled>
-                    Complete Workout
-                </button>
+            <div class="progress">
+                <div class="progress-bar" id="progress-sat"></div>
+            </div>
+
+            <div class="content" id="saturday-content">
+                <!-- Content will be loaded by JavaScript -->
             </div>
         </div>
     </div>
 
     <script>
-        let interval;
-        let time = 0;
-        let completed = new Set();
-        const total = 8;
-
-        function startTimer(sec) {
-            if (interval) clearInterval(interval);
-            time = sec;
-            update();
-            interval = setInterval(function() {
-                time--;
-                update();
-                if (time <= 0) {
-                    clearInterval(interval);
-                    done();
+        // Timer management
+        const timers = {};
+        
+        function startTimer(sec, day) {
+            if (timers[day]) clearInterval(timers[day].interval);
+            timers[day] = { time: sec };
+            updateTimer(day);
+            timers[day].interval = setInterval(function() {
+                timers[day].time--;
+                updateTimer(day);
+                if (timers[day].time <= 0) {
+                    clearInterval(timers[day].interval);
+                    timerDone();
                 }
             }, 1000);
         }
 
-        function stopTimer() {
-            if (interval) clearInterval(interval);
-            time = 0;
-            update();
+        function stopTimer(day) {
+            if (timers[day]) {
+                clearInterval(timers[day].interval);
+                timers[day].time = 0;
+                updateTimer(day);
+            }
         }
 
-        function update() {
-            const m = Math.floor(time / 60);
-            const s = time % 60;
+        function updateTimer(day) {
+            const t = timers[day] ? timers[day].time : 0;
+            const m = Math.floor(t / 60);
+            const s = t % 60;
             const display = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-            document.getElementById('timer').textContent = display;
+            document.getElementById('timer-' + day).textContent = display;
             
-            const el = document.getElementById('timer');
-            if (time <= 0) {
+            const el = document.getElementById('timer-' + day);
+            if (t <= 0) {
                 el.style.color = '#10b981';
-            } else if (time <= 10) {
+            } else if (t <= 10) {
                 el.style.color = '#ef4444';
             } else {
                 el.style.color = '#667eea';
             }
         }
 
-        function done() {
+        function timerDone() {
             if (typeof navigator !== 'undefined' && navigator.vibrate) {
                 navigator.vibrate([200, 100, 200]);
             }
         }
 
-        function check(id) {
-            const ex = document.getElementById('e' + id);
+        // Workout state management
+        const workouts = {
+            monday: { completed: new Set(), total: 8 },
+            wednesday: { completed: new Set(), total: 9 },
+            saturday: { completed: new Set(), total: 5 }
+        };
+
+        function check(workout, id) {
+            const ex = document.getElementById(workout + '-e' + id);
             const btn = ex.querySelector('.check-btn');
             
-            if (completed.has(id)) {
-                completed.delete(id);
+            if (workouts[workout].completed.has(id)) {
+                workouts[workout].completed.delete(id);
                 ex.classList.remove('done');
                 btn.textContent = 'Done';
             } else {
-                completed.add(id);
+                workouts[workout].completed.add(id);
                 ex.classList.add('done');
                 btn.textContent = '✓';
             }
             
-            updateProgress();
+            updateProgress(workout);
         }
 
-        function updateProgress() {
-            const pct = (completed.size / total) * 100;
-            document.getElementById('progress').style.width = pct + '%';
-            document.getElementById('count').textContent = completed.size + '/' + total;
+        function updateProgress(workout) {
+            const pct = (workouts[workout].completed.size / workouts[workout].total) * 100;
+            const day = workout === 'monday' ? 'mon' : workout === 'wednesday' ? 'wed' : 'sat';
+            document.getElementById('progress-' + day).style.width = pct + '%';
+            document.getElementById(workout + '-count').textContent = 
+                workouts[workout].completed.size + '/' + workouts[workout].total;
             
-            const btn = document.getElementById('finish');
-            btn.disabled = completed.size !== total;
+            const btn = document.getElementById(workout + '-finish');
+            btn.disabled = workouts[workout].completed.size !== workouts[workout].total;
         }
 
-        function finish() {
-            const notes = {};
-            for (let i = 1; i <= 6; i++) {
-                const val = document.getElementById('n' + i).value;
-                if (val) notes['Ex' + i] = val;
-            }
-            
-            const data = {
-                date: new Date().toLocaleDateString(),
-                notes: notes
-            };
-            
-            try {
-                localStorage.setItem('workout', JSON.stringify(data));
-            } catch(e) {}
-            
+        function finish(workout) {
             alert('🎉 Great work! Workout complete!\n\n' +
                   'Remember:\n' +
                   '• Eat protein within 2 hours (40-50g)\n' +
                   '• Stay hydrated\n' +
                   '• Get 7-8 hours sleep\n' +
-                  '• Next: Wednesday (Upper Body)\n\n' +
+                  '• Continue your normal walking\n\n' +
                   'Excellent job! 💪');
+            showMenu();
+        }
+
+        // Navigation
+        function showMenu() {
+            document.getElementById('menu-screen').classList.remove('hidden');
+            document.getElementById('monday-screen').classList.add('hidden');
+            document.getElementById('wednesday-screen').classList.add('hidden');
+            document.getElementById('saturday-screen').classList.add('hidden');
+        }
+
+        function showWorkout(day) {
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('monday-screen').classList.add('hidden');
+            document.getElementById('wednesday-screen').classList.add('hidden');
+            document.getElementById('saturday-screen').classList.add('hidden');
+            document.getElementById(day + '-screen').classList.remove('hidden');
+            
+            // Load workout content if not already loaded
+            if (document.getElementById(day + '-content').innerHTML === '') {
+                loadWorkout(day);
+            }
+        }
+
+        function loadWorkout(day) {
+            const content = document.getElementById(day + '-content');
+            
+            if (day === 'monday') {
+                content.innerHTML = getMondayWorkout();
+            } else if (day === 'wednesday') {
+                content.innerHTML = getWednesdayWorkout();
+            } else if (day === 'saturday') {
+                content.innerHTML = getSaturdayWorkout();
+            }
+        }
+
+        function getMondayWorkout() {
+            return `
+                <div class="phase">
+                    <div class="phase-title">🔥 Warm-Up (5 min)</div>
+                    <div class="exercise" id="monday-e0">
+                        <div class="ex-header">
+                            <div class="ex-name">Treadmill + Stretches</div>
+                            <button class="check-btn" onclick="check('monday', 0)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            • 3-4 min easy walk<br>
+                            • Leg swings: 10 each leg<br>
+                            • Bodyweight squats: 15 reps
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-title">💪 Main Workout (40 min)</div>
+
+                    <div class="exercise" id="monday-e1">
+                        <div class="ex-header">
+                            <div class="ex-name">1. Goblet Squats</div>
+                            <button class="check-btn" onclick="check('monday', 1)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>4 sets × 10-12 reps | 90s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: 30 lbs dumbbell</div>
+                            <div class="tip">💡 Hold dumbbell at chest. Lower until thighs parallel. Drive through heels!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="monday-e2">
+                        <div class="ex-header">
+                            <div class="ex-name">2. Leg Press</div>
+                            <button class="check-btn" onclick="check('monday', 2)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>4 sets × 12-15 reps | 90s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: Moderate weight</div>
+                            <div class="tip">💡 Back flat. Lower to 90°. Push through heels. Don't lock knees!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="monday-e3">
+                        <div class="ex-header">
+                            <div class="ex-name">3. Romanian Deadlifts</div>
+                            <button class="check-btn" onclick="check('monday', 3)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 10 reps | 60s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: 25-35 lbs each hand</div>
+                            <div class="tip">💡 Hinge at hips. Feel hamstring stretch. Back straight!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="monday-e4">
+                        <div class="ex-header">
+                            <div class="ex-name">4. Walking Lunges</div>
+                            <button class="check-btn" onclick="check('monday', 4)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 20 total | 60s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: Bodyweight or 15 lbs each</div>
+                            <div class="tip">💡 Large step. Both knees 90°. Stay upright!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="monday-e5">
+                        <div class="ex-header">
+                            <div class="ex-name">5. Cable Crunches</div>
+                            <button class="check-btn" onclick="check('monday', 5)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 15 reps | 45s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: Light weight</div>
+                            <div class="tip">💡 Kneel facing away. Crunch with abs. Hips stay still!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="monday-e6">
+                        <div class="ex-header">
+                            <div class="ex-name">6. Plank Hold</div>
+                            <button class="check-btn" onclick="check('monday', 6)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 45-60 sec | 45s rest</strong></div>
+                            <div class="tip">💡 Straight line. Core tight. Don't let hips sag!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-title">🧘 Cool-Down (5 min)</div>
+                    <div class="exercise" id="monday-e7">
+                        <div class="ex-header">
+                            <div class="ex-name">Stretching</div>
+                            <button class="check-btn" onclick="check('monday', 7)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            Hold each 30 seconds:<br>
+                            • Quad • Hamstring • Hip flexor<br>
+                            • Glute • Calf
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>🎯 Workout Progress</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-val" id="monday-count">0/8</div>
+                            <div class="stat-label">Exercises</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-val">~50</div>
+                            <div class="stat-label">Minutes</div>
+                        </div>
+                    </div>
+                    <button class="finish-btn" id="monday-finish" onclick="finish('monday')" disabled>
+                        Complete Workout
+                    </button>
+                </div>
+            `;
+        }
+
+        function getWednesdayWorkout() {
+            return `
+                <div class="phase">
+                    <div class="phase-title">🔥 Warm-Up (5 min)</div>
+                    <div class="exercise" id="wednesday-e0">
+                        <div class="ex-header">
+                            <div class="ex-name">Treadmill + Upper Body Warm-up</div>
+                            <button class="check-btn" onclick="check('wednesday', 0)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            • 3 min easy walk<br>
+                            • Arm circles: 10 each direction<br>
+                            • Light dumbbell presses: 10 reps
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-title">💪 Main Workout (40 min)</div>
+
+                    <div class="exercise" id="wednesday-e1">
+                        <div class="ex-header">
+                            <div class="ex-name">1. Dumbbell Bench Press</div>
+                            <button class="check-btn" onclick="check('wednesday', 1)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>4 sets × 10 reps | 90s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: 25-35 lbs each hand</div>
+                            <div class="tip">💡 Lie on bench. Press up until arms extended. Feel chest stretch!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="wednesday-e2">
+                        <div class="ex-header">
+                            <div class="ex-name">2. Lat Pulldown</div>
+                            <button class="check-btn" onclick="check('wednesday', 2)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>4 sets × 10-12 reps | 90s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: 60-80 lbs</div>
+                            <div class="tip">💡 Pull to upper chest. Squeeze shoulder blades together!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="wednesday-e3">
+                        <div class="ex-header">
+                            <div class="ex-name">3. Dumbbell Shoulder Press</div>
+                            <button class="check-btn" onclick="check('wednesday', 3)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 10 reps | 60s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: 20-25 lbs each hand</div>
+                            <div class="tip">💡 Press overhead. Keep core engaged. Don't arch back!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="wednesday-e4">
+                        <div class="ex-header">
+                            <div class="ex-name">4. Cable Rows</div>
+                            <button class="check-btn" onclick="check('wednesday', 4)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 12 reps | 60s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: 50-70 lbs</div>
+                            <div class="tip">💡 Pull to abdomen. Squeeze shoulder blades. Keep torso stable!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="wednesday-e5">
+                        <div class="ex-header">
+                            <div class="ex-name">5. Bicep Curls</div>
+                            <button class="check-btn" onclick="check('wednesday', 5)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 12 reps | 45s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: 20-25 lbs each hand</div>
+                            <div class="tip">💡 Elbows stay at sides. No swinging. Strict form!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="wednesday-e6">
+                        <div class="ex-header">
+                            <div class="ex-name">6. Tricep Pushdowns</div>
+                            <button class="check-btn" onclick="check('wednesday', 6)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 12-15 reps | 45s rest</strong></div>
+                            <div class="ex-row">⚖️ Start: Light weight</div>
+                            <div class="tip">💡 Elbows stay at sides. Push down fully. Squeeze triceps!</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise" id="wednesday-e7">
+                        <div class="ex-header">
+                            <div class="ex-name">7. Face Pulls</div>
+                            <button class="check-btn" onclick="check('wednesday', 7)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 15 reps | 45s rest</strong></div>
+                            <div class="ex-row">⚖️ Light weight (shoulder health)</div>
+                            <div class="tip">💡 Pull rope to face. Separate hands. Feel in rear delts!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-title">🧘 Cool-Down (5 min)</div>
+                    <div class="exercise" id="wednesday-e8">
+                        <div class="ex-header">
+                            <div class="ex-name">Stretching</div>
+                            <button class="check-btn" onclick="check('wednesday', 8)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            Hold each 30 seconds:<br>
+                            • Chest • Shoulders • Triceps<br>
+                            • Lats • Upper back
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>🎯 Workout Progress</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-val" id="wednesday-count">0/9</div>
+                            <div class="stat-label">Exercises</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-val">~50</div>
+                            <div class="stat-label">Minutes</div>
+                        </div>
+                    </div>
+                    <button class="finish-btn" id="wednesday-finish" onclick="finish('wednesday')" disabled>
+                        Complete Workout
+                    </button>
+                </div>
+            `;
+        }
+
+        function getSaturdayWorkout() {
+            return `
+                <div class="phase">
+                    <div class="phase-title">🔥 Warm-Up (5 min)</div>
+                    <div class="exercise" id="saturday-e0">
+                        <div class="ex-header">
+                            <div class="ex-name">Dynamic Warm-up</div>
+                            <button class="check-btn" onclick="check('saturday', 0)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            • 3 min light jog or brisk walk<br>
+                            • Jumping jacks, high knees: 30s each<br>
+                            • Bodyweight squats + push-ups: 10 each
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-title">💪 Circuit A (3 rounds)</div>
+                    <div class="exercise" id="saturday-e1">
+                        <div class="ex-header">
+                            <div class="ex-name">Circuit A</div>
+                            <button class="check-btn" onclick="check('saturday', 1)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <strong>Do all 4 exercises, minimal rest between. 90s rest after round.</strong><br><br>
+                            A1: Goblet Squats × 10<br>
+                            A2: Incline Push-ups × 12<br>
+                            A3: Cable Rows × 12<br>
+                            A4: Plank × 30 sec<br><br>
+                            <div class="tip">💡 Complete all 4, then rest 90s. Repeat 3 times total.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-title">🔥 Circuit B (3 rounds)</div>
+                    <div class="exercise" id="saturday-e2">
+                        <div class="ex-header">
+                            <div class="ex-name">Circuit B</div>
+                            <button class="check-btn" onclick="check('saturday', 2)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <strong>Do all 4 exercises, minimal rest between. 90s rest after round.</strong><br><br>
+                            B1: Romanian Deadlifts × 10<br>
+                            B2: Shoulder Press × 10<br>
+                            B3: Leg Press × 15<br>
+                            B4: Mountain Climbers × 20<br><br>
+                            <div class="tip">💡 Complete all 4, then rest 90s. Repeat 3 times total.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-title">💪 Finisher</div>
+                    <div class="exercise" id="saturday-e3">
+                        <div class="ex-header">
+                            <div class="ex-name">Farmer's Carry</div>
+                            <button class="check-btn" onclick="check('saturday', 3)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            <div class="ex-row"><strong>3 sets × 40 seconds | 60s rest</strong></div>
+                            <div class="ex-row">⚖️ Heavy dumbbells (40-50 lbs each)</div>
+                            <div class="tip">💡 Walk length of gym. Shoulders back. Core tight!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-title">🧘 Cool-Down (5 min)</div>
+                    <div class="exercise" id="saturday-e4">
+                        <div class="ex-header">
+                            <div class="ex-name">Full Body Stretch</div>
+                            <button class="check-btn" onclick="check('saturday', 4)">Done</button>
+                        </div>
+                        <div class="ex-info">
+                            • Forward fold: 30s<br>
+                            • Low lunge: 30s each side<br>
+                            • Spinal twist: 30s each side<br>
+                            • Child's pose: 30s<br>
+                            • Deep breathing: 10 breaths
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>🎯 Workout Progress</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-val" id="saturday-count">0/5</div>
+                            <div class="stat-label">Exercises</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-val">~50</div>
+                            <div class="stat-label">Minutes</div>
+                        </div>
+                    </div>
+                    <button class="finish-btn" id="saturday-finish" onclick="finish('saturday')" disabled>
+                        Complete Workout
+                    </button>
+                </div>
+            `;
         }
     </script>
 </body>
