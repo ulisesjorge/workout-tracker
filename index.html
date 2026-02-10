@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Lower Body Workout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #667eea;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .timer-box {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .timer-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-btns {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .timer-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+            min-width: 70px;
+        }
+
+        .start { background: #10b981; color: white; }
+        .reset { background: #ef4444; color: white; }
+
+        .progress {
+            background: #e9ecef;
+            height: 6px;
+        }
+
+        .progress-bar {
+            background: #10b981;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .content {
+            padding: 15px;
+        }
+
+        .phase {
+            margin-bottom: 25px;
+        }
+
+        .phase-title {
+            font-size: 18px;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .exercise {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .exercise.done {
+            background: #d1fae5;
+            border-left-color: #10b981;
+            opacity: 0.8;
+        }
+
+        .ex-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .ex-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            flex: 1;
+        }
+
+        .check-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .done .check-btn {
+            background: #10b981;
+        }
+
+        .ex-info {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .ex-row {
+            margin: 5px 0;
+        }
+
+        .tip {
+            background: #fef3c7;
+            border-left: 3px solid #f59e0b;
+            padding: 8px;
+            margin-top: 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #92400e;
+        }
+
+        .notes {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .notes textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .summary {
+            background: #f0fdf4;
+            border: 2px solid #10b981;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .summary h3 {
+            color: #065f46;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 28px;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .finish-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .finish-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏋️ Lower Body Workout</h1>
+            <p>Monday - Week 1, Day 1</p>
+        </div>
+
+        <div class="timer-box">
+            <div>Rest Timer</div>
+            <div class="timer-display" id="timer">00:00</div>
+            <div class="timer-btns">
+                <button class="timer-btn start" onclick="startTimer(90)">90s</button>
+                <button class="timer-btn start" onclick="startTimer(60)">60s</button>
+                <button class="timer-btn start" onclick="startTimer(45)">45s</button>
+                <button class="timer-btn reset" onclick="stopTimer()">Stop</button>
+            </div>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <div class="content">
+            <!-- WARM-UP -->
+            <div class="phase">
+                <div class="phase-title">🔥 Warm-Up (5 min)</div>
+                
+                <div class="exercise" id="e0">
+                    <div class="ex-header">
+                        <div class="ex-name">Treadmill + Stretches</div>
+                        <button class="check-btn" onclick="check(0)">Done</button>
+                    </div>
+                    <div class="ex-info">
+                        • 3-4 min easy walk<br>
+                        • Leg swings: 10 each leg<br>
+                        • Bodyweight squats: 15 reps
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN WORKOUT -->
+            <div class="phase">
+                <div class="phase-title">💪 Main Workout (40 min)</div>
+
+                <div class="exercise" id="e1">
+                    <div class="ex-header">
+                        <div class="ex-name">1. Goblet Squats</div>
+                        <button class="check-btn" onclick="check(1)">Done</button>
+                    </div>
+                    <div class="ex-info">
+                        <div class="ex-row"><strong>4 sets × 10-12 reps | 90s rest</strong></div>
+                        <div class="ex-row">⚖️ Start: 30 lbs dumbbell</div>
+                        <div class="tip">
+                            💡 Hold dumbbell at chest. Lower until thighs parallel. Drive through heels. Chest up!
+                        </div>
+                        <div class="notes">
+                            <textarea rows="2" placeholder="Weight used, notes..." id="n1"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise" id="e2">
+                    <div class="ex-header">
+                        <div class="ex-name">2. Leg Press</div>
+                        <button class="check-btn" onclick="check(2)">Done</button>
+                    </div>
+                    <div class="ex-info">
+                        <div class="ex-row"><strong>4 sets × 12-15 reps | 90s rest</strong></div>
+                        <div class="ex-row">⚖️ Start: Moderate weight</div>
+                        <div class="tip">
+                            💡 Back flat. Lower to 90°. Push through heels. Don't lock knees!
+                        </div>
+                        <div class="notes">
+                            <textarea rows="2" placeholder="Weight used, notes..." id="n2"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise" id="e3">
+                    <div class="ex-header">
+                        <div class="ex-name">3. Romanian Deadlifts</div>
+                        <button class="check-btn" onclick="check(3)">Done</button>
+                    </div>
+                    <div class="ex-info">
+                        <div class="ex-row"><strong>3 sets × 10 reps | 60s rest</strong></div>
+                        <div class="ex-row">⚖️ Start: 25-35 lbs each hand</div>
+                        <div class="tip">
+                            💡 Hinge at hips. Feel hamstring stretch. Back straight. Stop at mid-shin!
+                        </div>
+                        <div class="notes">
+                            <textarea rows="2" placeholder="Weight used, notes..." id="n3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise" id="e4">
+                    <div class="ex-header">
+                        <div class="ex-name">4. Walking Lunges</div>
+                        <button class="check-btn" onclick="check(4)">Done</button>
+                    </div>
+                    <div class="ex-info">
+                        <div class="ex-row"><strong>3 sets × 20 total (10 each leg) | 60s rest</strong></div>
+                        <div class="ex-row">⚖️ Start: Bodyweight or 15 lbs each</div>
+                        <div class="tip">
+                            💡 Large step. Both knees 90°. Front knee shouldn't pass toes. Stay upright!
+                        </div>
+                        <div class="notes">
+                            <textarea rows="2" placeholder="Weight used, notes..." id="n4"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise" id="e5">
+                    <div class="ex-header">
+                        <div class="ex-name">5. Cable Crunches</div>
+                        <button class="check-btn" onclick="check(5)">Done</button>
+                    </div>
+                    <div class="ex-info">
+                        <div class="ex-row"><strong>3 sets × 15 reps | 45s rest</strong></div>
+                        <div class="ex-row">⚖️ Start: Light weight</div>
+                        <div class="tip">
+                            💡 Kneel facing away. Rope behind head. Crunch with abs. Hips stay still!
+                        </div>
+                        <div class="notes">
+                            <textarea rows="2" placeholder="Weight used, notes..." id="n5"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise" id="e6">
+                    <div class="ex-header">
+                        <div class="ex-name">6. Plank Hold</div>
+                        <button class="check-btn" onclick="check(6)">Done</button>
+                    </div>
+                    <div class="ex-info">
+                        <div class="ex-row"><strong>3 sets × 45-60 sec | 45s rest</strong></div>
+                        <div class="tip">
+                            💡 Forearms down. Straight line. Core tight. Don't let hips sag!
+                        </div>
+                        <div class="notes">
+                            <textarea rows="2" placeholder="How long..." id="n6"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COOL-DOWN -->
+            <div class="phase">
+                <div class="phase-title">🧘 Cool-Down (5 min)</div>
+                
+                <div class="exercise" id="e7">
+                    <div class="ex-header">
+                        <div class="ex-name">Stretching</div>
+                        <button class="check-btn" onclick="check(7)">Done</button>
+                    </div>
+                    <div class="ex-info">
+                        Hold each 30 seconds:<br>
+                        • Quad stretch (each leg)<br>
+                        • Hamstring stretch (each leg)<br>
+                        • Hip flexor stretch (each side)<br>
+                        • Glute stretch<br>
+                        • Calf stretch (each leg)
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="summary">
+                <h3>🎯 Workout Progress</h3>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-val" id="count">0/8</div>
+                        <div class="stat-label">Exercises</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">~50</div>
+                        <div class="stat-label">Minutes</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val">~350</div>
+                        <div class="stat-label">Calories</div>
+                    </div>
+                </div>
+                <button class="finish-btn" id="finish" onclick="finish()" disabled>
+                    Complete Workout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let interval;
+        let time = 0;
+        let completed = new Set();
+        const total = 8;
+
+        function startTimer(sec) {
+            if (interval) clearInterval(interval);
+            time = sec;
+            update();
+            interval = setInterval(function() {
+                time--;
+                update();
+                if (time <= 0) {
+                    clearInterval(interval);
+                    done();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (interval) clearInterval(interval);
+            time = 0;
+            update();
+        }
+
+        function update() {
+            const m = Math.floor(time / 60);
+            const s = time % 60;
+            const display = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+            document.getElementById('timer').textContent = display;
+            
+            const el = document.getElementById('timer');
+            if (time <= 0) {
+                el.style.color = '#10b981';
+            } else if (time <= 10) {
+                el.style.color = '#ef4444';
+            } else {
+                el.style.color = '#667eea';
+            }
+        }
+
+        function done() {
+            if (typeof navigator !== 'undefined' && navigator.vibrate) {
+                navigator.vibrate([200, 100, 200]);
+            }
+        }
+
+        function check(id) {
+            const ex = document.getElementById('e' + id);
+            const btn = ex.querySelector('.check-btn');
+            
+            if (completed.has(id)) {
+                completed.delete(id);
+                ex.classList.remove('done');
+                btn.textContent = 'Done';
+            } else {
+                completed.add(id);
+                ex.classList.add('done');
+                btn.textContent = '✓';
+            }
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const pct = (completed.size / total) * 100;
+            document.getElementById('progress').style.width = pct + '%';
+            document.getElementById('count').textContent = completed.size + '/' + total;
+            
+            const btn = document.getElementById('finish');
+            btn.disabled = completed.size !== total;
+        }
+
+        function finish() {
+            const notes = {};
+            for (let i = 1; i <= 6; i++) {
+                const val = document.getElementById('n' + i).value;
+                if (val) notes['Ex' + i] = val;
+            }
+            
+            const data = {
+                date: new Date().toLocaleDateString(),
+                notes: notes
+            };
+            
+            try {
+                localStorage.setItem('workout', JSON.stringify(data));
+            } catch(e) {}
+            
+            alert('🎉 Great work! Workout complete!\n\n' +
+                  'Remember:\n' +
+                  '• Eat protein within 2 hours (40-50g)\n' +
+                  '• Stay hydrated\n' +
+                  '• Get 7-8 hours sleep\n' +
+                  '• Next: Wednesday (Upper Body)\n\n' +
+                  'Excellent job! 💪');
+        }
+    </script>
+</body>
+</html>
